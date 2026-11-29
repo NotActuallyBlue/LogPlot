@@ -25,7 +25,7 @@ Free to use. Made by Ghostwerks.
   **Compare** and its best pull is drawn dashed on the same chart, to compare two tunes.
 * **Compare** any two logs on the time graphs: the second log is drawn faint behind the first, with an offset and "Align pulls" to line
   up the strongest full-throttle pull of each, matched on engine speed so the two climb together. The channel list shows both logs' values at the cursor.
-* **Analyze:** every pull side by side, plus the whole log. For each pull: peak power, torque, boost and turbo speed (the peak of a
+* **Analyze:** every pull side by side, plus the whole log. For each pull: peak ECU power and torque (the ECU's own figures; the Dyno view is the wheel-power estimate), boost and turbo speed (the peak of a
   half-second average, so one spiky sample doesn't set it, with the raw peak under it), highest rpm, intake air temperature and LPFP duty,
   lowest timing, the worst knock and its cylinder, lambda furthest from target, the lowest direct-injection pressure as a percentage
   of its setpoint, the pressure ratio (PUT over ambient pressure: how hard the turbo works, comparable across weather), how far the
@@ -35,7 +35,8 @@ Free to use. Made by Ghostwerks.
   starred. With a compare log open, its strongest pull is shown beside yours. Click a cell to zoom to that pull. **Copy** (to paste
   into Discord or a forum), **Save CSV** and **Save image** share the table.
 * **Acceleration times** are timed from the car's speed with the pedal at 75 % or more for most of the run; "0" starts when the car
-  first rolls. The speed comes from the wheels, so wheelspin makes a time look quicker than it was.
+  first rolls. The speed is the average of the rear wheels when the log has them, so front wheelspin can't start the clock early on a
+  front-wheel-drive car; logs without them use Vehicle Speed, where wheelspin can still skew a time.
 * **Notes:** "✎ Add a note" next to the log's name (fuel, parts, weather, passengers). Notes show in the logs list, Compare and Analyze,
   and are kept in LogPlot's settings folder; the log files are never changed.
 * **Math channels:** ƒ Math… in the Channels tab adds your own values from a formula, such as `AFR = [Lambda] * 14.7` or
