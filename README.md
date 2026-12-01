@@ -13,13 +13,13 @@ Free to use. Made by Ghostwerks.
   no lambda gets Lambda (AFR ÷ 14.7).
 * **Metric or imperial:** Display ▸ Units shows bar or psi, °C or °F, km/h or mph, Nm or lb-ft, with the unit next to every value.
 * **Single and Split views:** every channel on one graph (each on its own scale, or one shared scale), or one graph per channel group.
-* **A readout on the graph:** the plotted channels in their colours with their values where your mouse is. **Click to mark a spot:** the
+* **A readout on the graph:** the plotted channels in their colors with their values where your mouse is. **Click to mark a spot:** the
   readout then shows the values at the mark next to the cursor's, and the time between them. Right-click or Esc clears the mark.
 * **Plotted channels stay at the top** of the channel list.
 * **Pulls and flags:** full-throttle pulls, and spans worth a look: knock, lean, boost under target, fuel pressure under setpoint, misfires,
   wheel slip, rich targets. Click one to zoom there.
 * **Heatmap:** a value binned by two channels, like a map table (for example ignition by rpm and load). Click a cell to see when the car was there.
-* **Scatter:** one channel against another, coloured by a third.
+* **Scatter:** one channel against another, colored by a third.
 * **Dyno (road dyno):** wheel horsepower, estimated crank horsepower and torque against rpm from a full-throttle pull, worked out from the car's
   speed over time. It corrects for the road's slope when the log has a usable longitudinal acceleration channel. Open a second log with
   **Compare** and its best pull is drawn dashed on the same chart, to compare two tunes.
@@ -113,7 +113,7 @@ read higher than road-load physics. The flags are simple threshold rules meant t
   what is in a log.
 * Never use LogPlot (or anything else) while driving.
 
-## Licence
+## License
 
-LogPlot is free to use; all rights reserved (`LICENSE`). Third-party libraries and their licences: `THIRD_PARTY_LICENSES.md` and `LICENSES/`,
+LogPlot is free to use; all rights reserved (`LICENSE`). Third-party libraries and their licenses: `THIRD_PARTY_LICENSES.md` and `LICENSES/`,
 also inside the AppImage.
