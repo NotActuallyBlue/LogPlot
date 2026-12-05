@@ -7,7 +7,7 @@ Free to use. Made by Ghostwerks.
 
 ## What it does
 
-* **Opens CSV logs** from Simos.app, PhantomLog and Simos Tools, and older CSV logs with a clock-time column. Big logs open in a second or
+* **Opens CSV logs** from Simos.app, PhantomLOG and Simos Tools, and older CSV logs with a clock-time column. Big logs open in a second or
   two. Logs written in other units (psi, °F, mph, lb-ft, kPa fuel pressure, or the unit in the column name) are read into one set of units,
   so pulls, flags, the dyno and Analyze work the same on all of them; the log's line at the top says what was converted. A log with AFR but
   no lambda gets Lambda (AFR ÷ 14.7).
@@ -51,7 +51,7 @@ Free to use. Made by Ghostwerks.
 
 Each one is a simple rule on what the log recorded, checked sample by sample. Spans less than 0.3 s apart are joined into one. Most flags
 also have to last at least 0.3 s, so a single noisy sample doesn't count. A flag means "worth a look", not "something is wrong". The
-channel names are the ones Simos.app and PhantomLog use; if a log doesn't have a channel, the flag that needs it is skipped.
+channel names are the ones Simos.app and PhantomLOG use; if a log doesn't have a channel, the flag that needs it is skipped.
 
 | In the list | What it catches | The rule |
 |---|---|---|
