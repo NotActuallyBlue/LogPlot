@@ -22,7 +22,8 @@ Free to use. Made by Ghostwerks.
 * **Scatter:** one channel against another, colored by a third.
 * **Dyno (road dyno):** wheel horsepower, estimated crank horsepower and torque against rpm from a full-throttle pull, worked out from the car's
   speed over time (the rear wheels' speed when logged). It corrects for the road's slope when the log has a usable longitudinal acceleration
-  channel, shows the ECU's own power figure beside it, and marks pulls in 1st and 2nd gear or with wheelspin as not reliable. Open a second log with
+  channel, estimates what a Mustang dyno and a Dynojet would show (power and wheel torque), and marks pulls in 1st and 2nd gear or with wheelspin as
+  not reliable. Open a second log with
   **Compare** and its best pull is drawn dashed on the same chart, to compare two tunes.
 * **Compare** any two logs on the time graphs: the second log is drawn faint behind the first, with an offset and "Align pulls" to line
   up the strongest full-throttle pull of each, matched on engine speed so the two climb together. The channel list shows both logs' values at the cursor.
