@@ -21,7 +21,8 @@ Free to use. Made by Ghostwerks.
 * **Heatmap:** a value binned by two channels, like a map table (for example ignition by rpm and load). Click a cell to see when the car was there.
 * **Scatter:** one channel against another, colored by a third.
 * **Dyno (road dyno):** wheel horsepower, estimated crank horsepower and torque against rpm from a full-throttle pull, worked out from the car's
-  speed over time. It corrects for the road's slope when the log has a usable longitudinal acceleration channel. Open a second log with
+  speed over time (the rear wheels' speed when logged). It corrects for the road's slope when the log has a usable longitudinal acceleration
+  channel, shows the ECU's own power figure beside it, and marks pulls in 1st and 2nd gear or with wheelspin as not reliable. Open a second log with
   **Compare** and its best pull is drawn dashed on the same chart, to compare two tunes.
 * **Compare** any two logs on the time graphs: the second log is drawn faint behind the first, with an offset and "Align pulls" to line
   up the strongest full-throttle pull of each, matched on engine speed so the two climb together. The channel list shows both logs' values at the cursor.
@@ -99,10 +100,11 @@ Gemini CLI (`~/.gemini/settings.json`):
 
 ## About the road dyno
 
-It is an estimate, not a chassis dyno. The defaults are a Mk7 GTI with DSG (1540 kg with driver and fuel, 13 % drivetrain loss): set your car's
+It is an estimate of real power at the wheels, not a chassis dyno. **It reads lower than a Dynojet:** close to what a Mustang (load) dyno
+shows, while a Dynojet usually reads about 10–15 % higher. For example, a stock Mk7 GTI is rated 228 hp at the crank and often shows about
+220 whp on a Dynojet, where this dyno would show about 200. Compare your car with itself, or with other cars measured on the same kind of dyno. The defaults are a Mk7 GTI with DSG (1540 kg with driver and fuel, 13 % drivetrain loss): set your car's
 mass and loss in the Dyno view. Road slope is the biggest error (each 1 % of grade is about 7 whp at highway speed): use a flat road, pull in
-3rd gear from about 3000 rpm to near the limiter, and compare pulls on the same stretch of road. Commercial dynos, Dynojets in particular, often
-read higher than road-load physics. The flags are simple threshold rules meant to point you at moments worth a look, not a diagnosis.
+3rd gear from about 3000 rpm to near the limiter, and compare pulls on the same stretch of road. The flags are simple threshold rules meant to point you at moments worth a look, not a diagnosis.
 
 ## Disclaimers
 
