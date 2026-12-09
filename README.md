@@ -22,12 +22,13 @@ Free to use. Made by Ghostwerks.
 * **Scatter:** one channel against another, colored by a third.
 * **Dyno (road dyno):** wheel horsepower, estimated crank horsepower and torque against rpm from a full-throttle pull, worked out from the car's
   speed over time (the rear wheels' speed when logged). It corrects for the road's slope when the log has a usable longitudinal acceleration
-  channel, estimates what a Mustang dyno and a Dynojet would show (power and wheel torque), and marks pulls in 1st and 2nd gear or with wheelspin as
-  not reliable. Open a second log with
+  channel and estimates what a Mustang dyno and a Dynojet would show (power and wheel torque). Only pulls it can measure are offered: pulls in
+  1st and 2nd gear or with wheelspin read low, so they're left out, and the view says why if none is left. Open a second log with
   **Compare** and its best pull is drawn dashed on the same chart, to compare two tunes.
 * **Compare** any two logs on the time graphs: the second log is drawn faint behind the first, with an offset and "Align pulls" to line
   up the strongest full-throttle pull of each, matched on engine speed so the two climb together. The channel list shows both logs' values at the cursor.
-* **Analyze:** every pull side by side, plus the whole log. For each pull: peak ECU power and torque (the ECU's own figures; the Dyno view is the wheel-power estimate), boost and turbo speed (the peak of a
+* **Analyze:** every pull side by side, plus the whole log. For each pull: wheel and crank power from the road dyno first (about what a Mustang dyno reads), then the
+  ECU's own calculated power and torque (not what reaches the road, but the load on the engine and gearbox, so the ones to watch for limits), boost and turbo speed (the peak of a
   half-second average, so one spiky sample doesn't set it, with the raw peak under it), highest rpm, intake air temperature and LPFP duty,
   lowest timing, the worst knock and its cylinder, lambda furthest from target, the lowest direct-injection pressure as a percentage
   of its setpoint, the pressure ratio (PUT over ambient pressure: how hard the turbo works, comparable across weather), how far the
