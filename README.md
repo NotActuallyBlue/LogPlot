@@ -16,7 +16,7 @@ Free to use. Made by Ghostwerks.
 * **A readout on the graph:** the plotted channels in their colors with their values where your mouse is. **Click to mark a spot:** the
   readout then shows the values at the mark next to the cursor's, and the time between them. Right-click or Esc clears the mark.
 * **Plotted channels stay at the top** of the channel list.
-* **Pulls and flags:** full-throttle pulls, and spans worth a look: knock, lean, boost under target, fuel pressure under setpoint, misfires,
+* **Pulls and flags:** full-throttle pulls and flagged events: knock, lean, boost under target, fuel pressure under setpoint, misfires,
   wheel slip, rich targets. Click one to zoom there.
 * **Heatmap:** a value binned by two channels, like a map table (for example ignition by rpm and load). Click a cell to see when the car was there.
 * **Scatter:** one channel against another, colored by a third.
@@ -31,8 +31,8 @@ Free to use. Made by Ghostwerks.
   ECU's own calculated power and torque (its estimate of engine and transmission load; watch these for limits), boost and turbo speed (the peak of a
   half-second average, so one spiky sample doesn't set it, with the raw peak under it), highest rpm, intake air temperature and LPFP duty,
   lowest timing, the worst knock and its cylinder, lambda furthest from target, the lowest direct-injection pressure as a percentage
-  of its setpoint, the pressure ratio (PUT over ambient pressure: how hard the turbo works, comparable across weather), how far the
-  intake air rose above the outside air (intercooler health), and acceleration times (0–60, 40–80 and 60–100 mph, or 0–100, 60–120 and 100–200 km/h). Timing, lambda and fuel pressure leave out the
+  of its setpoint, the pressure ratio (PUT over ambient pressure: how hard the turbo works, comparable across weather), IAT rise
+  above ambient (intercooler health), and acceleration times (0–60, 40–80 and 60–100 mph, or 0–100, 60–120 and 100–200 km/h). Timing, lambda and fuel pressure leave out the
   moment of a gear change (the DSG cuts spark and fuel for it) and the sensor's recovery after a fuel cut, so a pull through
   2nd, 3rd and 4th doesn't show a false spark drop or a false lean reading; the pull's header shows the gears it went through. The strongest pull is
   starred. With a compare log open, its strongest pull is shown beside yours. Click a cell to zoom to that pull. **Copy** (to paste
@@ -40,7 +40,7 @@ Free to use. Made by Ghostwerks.
 * **Acceleration times** are timed from the car's speed with the pedal at 75 % or more for most of the run; "0" starts when the car
   first rolls. The speed is the average of the rear wheels when the log has them, so front wheelspin can't start the clock early on a
   front-wheel-drive car; logs without them use Vehicle Speed, where wheelspin can still skew a time.
-* **Notes:** "✎ Add a note" next to the log's name (fuel, parts, weather, passengers). Notes show in the logs list, Compare and Analyze,
+* **Notes:** "✎ Add a note" next to the log's name (octane, tune revision, mods, ambient temp). Notes show in the logs list, Compare and Analyze,
   and are kept in LogPlot's settings folder; the log files are never changed.
 * **Math channels:** ƒ Math… in the Channels tab adds your own values from a formula, such as `AFR = [Lambda] * 14.7` or
   `Boost error = [PUT SP] - [PUT]`. Channel names go in square brackets; + − * / ** %, brackets and abs, sqrt, log, exp, min, max
@@ -51,7 +51,7 @@ Free to use. Made by Ghostwerks.
 ## What the pulls and flags look for
 
 Each one is a simple rule on what the log recorded, checked sample by sample. Spans less than 0.3 s apart are joined into one. Most flags
-also have to last at least 0.3 s, so a single noisy sample doesn't count. A flag means "worth a look", not "something is wrong". The
+also have to last at least 0.3 s, so a single noisy sample doesn't count. Flags highlight moments to review, not a verdict on the tune. The
 channel names are the ones Simos.app and PhantomLOG use; if a log doesn't have a channel, the flag that needs it is skipped.
 
 | In the list | What it catches | The rule |
@@ -106,7 +106,7 @@ It is an estimate of real power at the wheels, not a chassis dyno. **It reads lo
 shows, while a Dynojet usually reads about 10–15 % higher. For example, a stock Mk7 GTI is rated 228 hp at the crank and often shows about
 220 whp on a Dynojet, where this dyno would show about 200. Compare your car with itself, or with other cars measured on the same kind of dyno. The defaults are a Mk7 GTI with DSG (1540 kg with driver and fuel, 13 % drivetrain loss): set your car's
 mass and loss in the Dyno view. Road slope is the biggest error (each 1 % of grade is about 7 whp at highway speed): use a flat road, pull in
-3rd gear from about 3000 rpm to near the limiter, and compare pulls on the same stretch of road. The flags are simple threshold rules meant to point you at moments worth a look, not a diagnosis.
+3rd gear from about 3000 rpm to near the limiter, and compare pulls on the same stretch of road. The flags are simple threshold rules meant to highlight moments to review, not a diagnosis.
 
 ## Disclaimers
 
