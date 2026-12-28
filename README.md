@@ -17,6 +17,8 @@ Free to use. Made by Ghostwerks.
 * Heatmap bins a value by two channels like a map table (ignition by rpm and load, say). Click a cell to see when the car was there.
 * Scatter plots one channel against another, colored by a third.
 * Dyno estimates wheel and crank power and torque from a pull, using the car's speed. Pulls in 1st or 2nd or with wheelspin read low, so they're left out.
+* The Dyno's Copy image and Save image give you the chart with its numbers, to post. With imperial units the car's weight is in pounds.
+* New logs show up in the Logs list by themselves. F5 reloads the open log if its file changed.
 * Compare draws a second log faint behind the first. "Align pulls" lines up the strongest pull of each, and the Dyno and Analyze show its best pull beside yours.
 * Analyze puts every pull side by side, plus the whole log, and stars the strongest one. More on that below.
 * Notes ("✎ Add a note") for octane, tune revision, mods or weather. They show in the logs list, Compare and Analyze. Your log files are never changed.
@@ -59,7 +61,7 @@ The defaults are a Mk7 GTI with DSG (1540 kg with driver and fuel, 13 % drivetra
 
 ## Install
 
-Linux (x86-64) only for now. Download `LogPlot-x86_64.AppImage` from [Releases](../../releases), then:
+Linux (x86-64) only for now: Ubuntu 22.04, Mint 21 or anything newer. Download `LogPlot-x86_64.AppImage` from [Releases](../../releases), then:
 
 ```
 chmod +x LogPlot-x86_64.AppImage
