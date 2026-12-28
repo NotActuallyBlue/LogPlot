@@ -1,3 +1,5 @@
+<img src="img/logplot_icon.png" width="96" alt="LogPlot icon">
+
 # LogPlot
 
 A fast desktop viewer for car data logs, made for tuned VW and Audi cars on Simos ECUs. It also has an optional connector that lets an AI assistant (Claude Code, Gemini CLI and others that speak MCP) read your logs and point at what it found on your screen.
