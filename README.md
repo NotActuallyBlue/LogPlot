@@ -2,81 +2,97 @@
 
 # LogPlot
 
-A fast desktop viewer for car data logs, made for tuned VW and Audi cars on Simos ECUs. It also has an optional connector that lets an AI assistant (Claude Code, Gemini CLI and others that speak MCP) read your logs and point at what it found on your screen.
+A fast desktop data-log viewer built for VW and Audi Simos platforms, with an optional MCP connector that allows AI assistants
+(Claude Code, Gemini CLI, and other MCP clients) to analyze your logs and highlight findings directly on screen.
 
-Free to use. Made by Ghostwerks.
+Free to use. Built by Ghostwerks.
+
+[Website](https://notactuallyblue.github.io/logplot/) · [Capabilities](#capabilities) · [Analyze](#analyze) · [Pulls & Flags](#pulls-and-flags) · [Road Dyno](#road-dyno) · [Install](#install) · [MCP Connector](#mcp-connector-optional)
 
 ![LogPlot with a pull open](img/logplot_main.png)
 
-## What it does
+## Capabilities
 
-* Opens CSV logs from Simos.app, PhantomLOG and Simos Tools, and older CSVs with a clock-time column. Big logs open in a second or two.
-* Reads logs in any units (psi, °F, mph, lb-ft, kPa fuel pressure) into one set, so everything below works the same on all of them. Display ▸ Units picks metric or imperial for what you see.
-* Single view puts every channel on one graph; Split gives each channel group its own. Hover for a readout, click to mark a spot and see the time between the mark and the cursor, Esc to clear.
-* Finds full-throttle pulls and flags knock, lean, boost under target, low fuel pressure, misfires, wheel slip and rich targets. Click one to zoom there.
-* Heatmap bins a value by two channels like a map table (ignition by rpm and load, say). Click a cell to see when the car was there.
-* Scatter plots one channel against another, colored by a third.
-* Dyno estimates wheel and crank power and torque from a pull, using the car's speed. Pulls in 1st or 2nd or with wheelspin read low, so they're left out.
-* The Dyno's Copy image and Save image give you the chart with its numbers, to post. With imperial units the car's weight is in pounds.
-* New logs show up in the Logs list by themselves. F5 reloads the open log if its file changed.
-* Compare draws a second log faint behind the first. "Align pulls" lines up the strongest pull of each, and the Dyno and Analyze show its best pull beside yours.
-* Analyze puts every pull side by side, plus the whole log, and stars the strongest one. More on that below.
-* Notes ("✎ Add a note") for octane, tune revision, mods or weather. They show in the logs list, Compare and Analyze. Your log files are never changed.
-* Math channels (ƒ Math… in the Channels tab), like `AFR = [Lambda] * 14.7` or `Boost error = [PUT SP] - [PUT]`. Presets add Pressure Ratio and IAT Rise.
-* Raw shows the samples as a table.
+* **Fast multi-format CSV loading:** Opens logs from Simos.app, PhantomLOG, and Simos Tools—as well as legacy clock-time CSVs—in seconds.
+* **Automatic unit conversion:** Reads metric and imperial logs (psi, °F, mph, lb-ft, kPa) into a unified internal model. Switch **Display ▸ Units** at any time without modifying your files.
+* **Flexible plotting:** View all channels in **Single** view or grouped in **Split** view. Hover for live readouts, click to drop a reference marker and measure elapsed time, and press `Esc` to clear.
+* **Automatic pull & flag detection:** Identifies full-throttle pulls and flags knock, lean conditions, under-boost, fuel pressure drops, misfires, wheel slip, and rich targets. Click any entry to jump directly to that interval.
+* **Heatmap & Scatter views:** Map a value across two axes (such as ignition timing by rpm and load) in Heatmap view, or plot X vs. Y colored by a third channel in Scatter view.
+* **Road dyno:** Estimates wheel and crank power and torque from vehicle speed, automatically excluding 1st/2nd gear runs and wheelspin events. Export clean charts with **Copy image** or **Save image**.
+* **Live folder monitoring:** New log files appear automatically in the Logs sidebar; press `F5` to reload an updated file.
+* **Compare & Align pulls:** Overlay a secondary log behind the active session, auto-align the strongest pull from each, and view both side by side in **Dyno** and **Analyze**.
+* **Multi-pull Analyze table:** Displays every pull alongside whole-log summaries and highlights the strongest run.
+* **Session notes:** Attach octane, tune revision, hardware, or weather notes (`✎ Add a note`) visible across the Logs list, Compare, and Analyze without altering your CSVs.
+* **Custom math channels:** Define derived formulas (`ƒ Math…`) such as `AFR = [Lambda] * 14.7` or `Boost error = [PUT SP] - [PUT]`, plus built-in presets for Pressure Ratio and IAT Rise.
+* **Raw data table:** Inspect individual samples directly in tabular format.
 
 ## Analyze
 
 ![Analyze](img/logplot_analyze.png)
 
-One column per pull. Each one shows wheel and crank power from the road dyno, the ECU's own calculated power and torque (the ones to watch for limits), boost and turbo speed, top rpm, intake temp, LPFP duty, lowest timing, worst knock and its cylinder, lambda furthest from target, direct-injection pressure as a percentage of setpoint, pressure ratio, IAT rise over ambient, and 0–60, 40–80 and 60–100 mph times (or 0–100, 60–120 and 100–200 km/h).
+Each column summarizes a single pull: road-dyno wheel and crank horsepower, ECU calculated power and torque, peak boost and turbo speed,
+maximum rpm, intake air temperature, LPFP duty cycle, minimum ignition timing, peak knock retard and cylinder, worst lambda deviation from
+target, direct-injection fuel pressure as a percentage of setpoint, pressure ratio, IAT rise over ambient, and 0–60, 40–80, and 60–100 mph
+times (or 0–100, 60–120, and 100–200 km/h).
 
-Boost and turbo speed are the peak of a half-second average, so one spiky sample doesn't set them; the raw peak is under it. Timing, lambda and fuel pressure skip the moment of each gear change and the sensor's recovery after a fuel cut, so a pull through three gears doesn't show a false spark drop or lean spike.
+Boost and turbo speed report the peak of a 0.5 s rolling average (with raw peak beneath) so single-sample spikes do not skew results.
+Timing, lambda, and fuel pressure calculations exclude shift transients and post-fuel-cut sensor recovery so multi-gear pulls do not
+generate false spark-drop or lean alerts.
 
-Times run from the car's speed with the pedal at 75 % or more. They use the rear wheels when the log has them, so front wheelspin can't start the clock early.
+Acceleration intervals are measured from vehicle speed at ≥ 75 % pedal position, prioritizing rear wheel speeds when available so front
+wheelspin cannot trigger the timer prematurely.
 
-Copy pastes the table into Discord or a forum. Save CSV and Save image are there too.
+Export tables directly with **Copy** (formatted for Discord or forums), **Save CSV**, or **Save image**.
 
-## What the pulls and flags look for
+## Pulls and flags
 
-Each one is a simple rule checked sample by sample. Spans less than 0.3 s apart are joined, and most flags have to last 0.3 s, so one noisy sample doesn't count. If a log doesn't have a channel, the flag that needs it is skipped. Flags point at moments to review. They aren't a verdict on the tune.
+Each detector evaluates transparent sample-by-sample rules. Intervals less than 0.3 s apart merge automatically, and most flags require a
+minimum duration of 0.3 s to filter single-sample noise. Detectors skip gracefully when required channels are absent. Flags identify
+intervals for review—they are not an automated tune verdict.
 
-| In the list | What it catches | The rule |
+| Flag | What it catches | Detection rule |
 |---|---|---|
-| Pull | A full-throttle run | Pedal at 90 % or more for 1.5 s, or 75 % or more for 1 s while the engine climbs 1000 rpm |
-| Launch | A standing start | Under 3 km/h, pedal at 90 % or more, engine over 2000 rpm, then past 20 km/h within 5 s |
-| Knock | The ECU pulling timing on a cylinder | Any knock retard channel away from zero. Small single events are common; repeated or large ones are worth a look |
-| Lean | Leaner than the ECU asked for | Lambda more than 0.05 over target, over 2000 rpm, pedal at 50 % or more. Readings over 1.3 are fuel cut and ignored |
-| Boost under | The turbo missing its target | More than 15 kPa under target, pedal at 80 % or more, over 3000 rpm. PUT and PUT SP, or MAP and MAP SP |
-| Fuel pressure | A fuel pump falling behind | More than 10 % under setpoint with the pedal at 50 % or more, direct and port injection checked separately |
-| Misfire | The ECU counting a misfire | The misfire counter going up |
-| Wheel slip | The front tires spinning | Fronts more than 8 % faster than the rears, over 15 km/h, pedal at 50 % or more |
-| Rich target | A very rich target, often heat protection | Lambda target under 0.78 under load. Many tunes ask for about 0.75 up top on purpose |
+| Pull | Full-throttle run | Pedal ≥ 90 % for 1.5 s, or ≥ 75 % for 1 s while climbing 1,000 rpm |
+| Launch | Standing start | Speed < 3 km/h, pedal ≥ 90 %, rpm > 2,000, then past 20 km/h within 5 s |
+| Knock | Timing retard on a cylinder | Any knock retard channel away from zero (small isolated events are common; repeated or large events warrant review) |
+| Lean | Leaner than commanded | Lambda > 0.05 above target, rpm > 2,000, pedal ≥ 50 % (fuel cut > 1.3 ignored) |
+| Boost under | Turbo below target | > 15 kPa below target, pedal ≥ 80 %, rpm > 3,000 (PUT/PUT SP or MAP/MAP SP) |
+| Fuel pressure | Fuel system below setpoint | > 10 % below setpoint at pedal ≥ 50 % (direct and port injection evaluated separately) |
+| Misfire | Cylinder misfire count | Misfire counter incrementing |
+| Wheel slip | Front tire spin | Front wheels > 8 % faster than rear wheels, speed > 15 km/h, pedal ≥ 50 % |
+| Rich target | Enriched lambda target | Lambda target < 0.78 under load (frequently used for component or heat protection) |
 
-## About the road dyno
+## Road dyno
 
-It's an estimate of power at the wheels, not a chassis dyno. It reads close to a Mustang (load) dyno. A Dynojet usually reads 10–15 % higher: a stock Mk7 GTI that shows about 220 whp on a Dynojet would show about 200 here. Compare your car with itself, or with cars measured on the same kind of dyno.
+LogPlot provides a speed-based wheel power estimate rather than a chassis dynamometer measurement. Output tracks closely with load-bearing
+(Mustang) dynos, whereas Dynojet readouts typically read 10–15 % higher (for example, a stock Mk7 GTI reading ~220 whp on a Dynojet will
+read ~200 whp here). Always compare runs against your own baseline on the same stretch of road.
 
-The defaults are a Mk7 GTI with DSG (1540 kg with driver and fuel, 13 % drivetrain loss). Set your car's weight and loss in the Dyno view. Road slope is the biggest error, about 7 whp per 1 % of grade at highway speed, so use a flat road, pull in 3rd from about 3000 rpm to near the limiter, and compare pulls on the same stretch.
+Default parameters match a Mk7 GTI with DSG (1,540 kg including driver and fuel, 13 % drivetrain loss); adjust weight and drivetrain loss
+in the **Dyno** view to match your vehicle. Road grade is the primary error source (~7 whp per 1 % grade at highway speed), so log on flat
+pavement in 3rd gear from ~3,000 rpm toward redline.
 
 ## Install
 
-Linux (x86-64) only for now: Ubuntu 22.04, Mint 21 or anything newer. Download `LogPlot-x86_64.AppImage` from [Releases](../../releases), then:
+Currently available for **Linux (x86-64)**: Ubuntu 22.04, Linux Mint 21, or newer. Download `LogPlot-x86_64.AppImage` from
+[Releases](../../releases), then run:
 
-```
+```bash
 chmod +x LogPlot-x86_64.AppImage
 ./LogPlot-x86_64.AppImage            # or: ./LogPlot-x86_64.AppImage mylog.csv
 ```
 
-The Logs tab lists the CSVs in your logs folder. Pick the folder with Change.
+The Logs tab monitors your active logs folder; click **Change** to select a different directory.
 
-## The AI connector (optional)
+## MCP connector (optional)
 
-`LogPlot --mcp` runs an MCP server (stdio) that can list and summarize your logs and pull out channel stats, samples, pulls, flags, heatmaps and the road dyno. Its `show_in_viewer` tool opens the log in LogPlot at the moment it's talking about, with the channels that back it up, so you can check every claim on the plot. It reads the same logs folder as the viewer; set `LOGPLOT_DIR` to change it.
+`LogPlot --mcp` runs a local stdio MCP server exposing log summaries, channel statistics, sample tables, pull/flag lists, heatmaps, and
+road dyno calculations. Its `show_in_viewer` tool opens the target log directly in LogPlot at the referenced timestamp with supporting
+channels enabled so every finding can be verified visually. Set `LOGPLOT_DIR` to override the logs folder.
 
 Claude Code:
 
-```
+```bash
 claude mcp add logplot -- /path/to/LogPlot-x86_64.AppImage --mcp
 ```
 
@@ -88,11 +104,14 @@ Gemini CLI (`~/.gemini/settings.json`):
 
 ## Disclaimers
 
-* Volkswagen, Audi, Golf, GTI and other names used here belong to their owners. LogPlot isn't affiliated with or endorsed by them.
-* Simos.app and Simos Tools are separate products by their own developers. LogPlot reads their log files; it is not made, sponsored, endorsed or supported by their developers.
-* Modifying a vehicle's emissions equipment or emissions-related software can be illegal for road use where you live. LogPlot only shows what's in a log.
-* Never use LogPlot (or anything else) while driving.
+* Volkswagen, Audi, Golf, GTI, and other names used here belong to their owners. LogPlot is not affiliated with or endorsed by them.
+* Simos.app and Simos Tools are separate products by their own developers. LogPlot reads their log files; it is not made, sponsored,
+  endorsed, or supported by their developers.
+* Modifying a vehicle's emissions equipment or emissions-related software may be illegal for road use in your jurisdiction. LogPlot only
+  displays data recorded in a log file.
+* Never operate LogPlot while driving.
 
 ## License
 
-LogPlot is free to use; all rights reserved (`LICENSE`). Third-party libraries and their licenses are in `THIRD_PARTY_LICENSES.md` and `LICENSES/`, and inside the AppImage.
+LogPlot is free to use; all rights reserved (`LICENSE`). Third-party libraries and licenses are documented in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), `LICENSES/`, and inside the AppImage.
