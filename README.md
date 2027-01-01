@@ -74,8 +74,12 @@ pavement in 3rd gear from ~3,000 rpm toward redline.
 
 ## Install
 
-Currently available for **Linux (x86-64)**: Ubuntu 22.04, Linux Mint 21, or newer. Download `LogPlot-x86_64.AppImage` from
-[Releases](../../releases), then run:
+Both downloads are on the [Releases](../../releases) page.
+
+**Windows (64-bit, Windows 10 or 11):** download `LogPlot-windows-x64.zip`, unzip it anywhere and run `LogPlot.exe` from the `LogPlot`
+folder. The app is not code-signed, so Windows may say it is from an unknown publisher: choose **More info**, then **Run anyway**.
+
+**Linux (x86-64):** Ubuntu 22.04, Linux Mint 21, or newer. Download `LogPlot-x86_64.AppImage`, then run:
 
 ```bash
 chmod +x LogPlot-x86_64.AppImage
@@ -86,13 +90,17 @@ The Logs tab monitors your active logs folder; click **Change** to select a diff
 
 ## MCP connector (optional)
 
-`LogPlot --mcp` runs a local stdio MCP server exposing log summaries, channel statistics, sample tables, pull/flag lists, heatmaps, and
+The MCP connector runs a local stdio MCP server exposing log summaries, channel statistics, sample tables, pull/flag lists, heatmaps, and
 road dyno calculations. Its `show_in_viewer` tool opens the target log directly in LogPlot at the referenced timestamp with supporting
 channels enabled so every finding can be verified visually. Set `LOGPLOT_DIR` to override the logs folder.
+On Windows the command is `logplot-mcp.exe`, next to `LogPlot.exe`; on Linux it is the AppImage itself.
 
 Claude Code:
 
 ```bash
+# Windows
+claude mcp add logplot -- "C:\path\to\LogPlot\logplot-mcp.exe" --mcp
+# Linux
 claude mcp add logplot -- /path/to/LogPlot-x86_64.AppImage --mcp
 ```
 
@@ -101,6 +109,8 @@ Gemini CLI (`~/.gemini/settings.json`):
 ```json
 { "mcpServers": { "logplot": { "command": "/path/to/LogPlot-x86_64.AppImage", "args": ["--mcp"] } } }
 ```
+
+On Windows, use `"command": "C:\\path\\to\\LogPlot\\logplot-mcp.exe"`.
 
 ## Disclaimers
 
@@ -114,4 +124,4 @@ Gemini CLI (`~/.gemini/settings.json`):
 ## License
 
 LogPlot is free to use; all rights reserved (`LICENSE`). Third-party libraries and licenses are documented in
-[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), `LICENSES/`, and inside the AppImage.
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), `LICENSES/`, and inside each download.
